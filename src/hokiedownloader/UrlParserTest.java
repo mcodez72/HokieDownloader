@@ -7,7 +7,7 @@ import student.TestCase;
  * Test class for UrlParser. Covers normal cases, URL cleaning, and all
  * bad-input and adversarial validation rules.
  *
- * @author Mikey
+ * @author Mikey, shafiursarker
  * @version Dec 1, 2026
  */
 public class UrlParserTest
@@ -131,13 +131,9 @@ public class UrlParserTest
      */
     public void testInvalidUrlSyntax()
     {
-        String[] badUrls = {
-            "hello",
-            "javascript:alert(1)",
-            "https://vt.edu/../secret.txt",
-            "https://vt.edu/%2e%2e/secret.txt",
-            "https://vt.edu/files\\report.pdf"
-        };
+        String[] badUrls = { "hello", "javascript:alert(1)",
+            "https://vt.edu/../secret.txt", "https://vt.edu/%2e%2e/secret.txt",
+            "https://vt.edu/files\\report.pdf", "https:///a.pdf" };
 
         for (String bad : badUrls)
         {

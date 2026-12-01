@@ -63,7 +63,7 @@ public class DownloadController
 
     /**
      * Checks the menu choice and calls the matching handler, thus anything that
-     * is not 1, 2 or 3 just shows an error and the menu again.
+     * is not 1, 2, 3 or 4 just shows an error and the menu again.
      *
      * @param input
      *            what the user typed, or null if the input ended
@@ -76,30 +76,28 @@ public class DownloadController
             return false;
         }
         input = input.trim();
-        System.out.println("You entered: " + input);
-        if (input.equals("1")) 
+        if (input.equals("1"))
         {
-            
             handleAddDownload();
             return true;
-        } 
-        else if (input.equals("2")) 
+        }
+        else if (input.equals("2"))
         {
             handleShowQueue();
             return true;
-        } 
-        else if (input.equals("3")) 
+        }
+        else if (input.equals("3"))
         {
-            handleAddPriorityDownload(); 
+            handleAddPriorityDownload();
             return true;
-        } 
-        else if (input.equals("4")) 
-        { 
-            return false;
-        } 
-        else 
+        }
+        else if (input.equals("4"))
         {
-            view.showMessage("Error: Please enter 1, 2, 3, or 4."); // <-- Updated the error message
+            return false;
+        }
+        else
+        {
+            view.showMessage("Error: Please enter 1, 2, 3, or 4.");
             return true;
         }
     }
@@ -130,7 +128,7 @@ public class DownloadController
 
     /**
      * Moves the model forward 1 second at a time and shows the queue until
-     * every file is downloaded.
+     * every file is downloaded, and pressing Enter pauses it.
      */
     public void handleShowQueue()
     {
@@ -145,6 +143,7 @@ public class DownloadController
                 model.getCurrent(),
                 model.getQueued(),
                 model.getCompleted());
+            view.showMessage("(Press Enter to pause)");
             try
             {
                 Thread.sleep(1000);
@@ -153,12 +152,45 @@ public class DownloadController
             {
                 return;
             }
+            if (view.hasInput())
+            {
+                view.readLine();
+                if (!handlePause())
+                {
+                    return;
+                }
+            }
             model.tick(1);
         }
         view.showQueue(null, model.getQueued(), model.getCompleted());
         view.showMessage("All files downloaded");
     }
-    
+
+
+    /**
+     * Pauses the downloads until the user picks to resume or stop, thus no time
+     * passes on the timer while it is paused.
+     *
+     * @return true to resume, false to stop and go back to the menu
+     */
+    public boolean handlePause()
+    {
+        view.showMessage("Paused. Press Enter to resume, or type s to stop.");
+        String input = view.readLine();
+        if (input == null || input.trim().equalsIgnoreCase("s"))
+        {
+            view.showMessage("Stopped. Your files keep their time left.");
+            return false;
+        }
+        view.showMessage("Resumed.");
+        return true;
+    }
+
+
+    /**
+     * Asks for a URL and adds it as urgent, thus it starts right after the
+     * current file, or shows what went wrong.
+     */
     public void handleAddPriorityDownload()
     {
         view.showMessage("Paste the URGENT file URL:");
@@ -172,42 +204,14 @@ public class DownloadController
             DownloadItem item = model.addDownload(DownloadManager.URGENT, url);
             if (item == model.getCurrent())
             {
-                view.showMessage("Added " + item.getFileName() + " to the queue.");
+                view.showMessage(
+                    "Added " + item.getFileName() + " to the queue.");
             }
             else
             {
                 view.showMessage(
                     "Added " + item.getFileName()
-                    + " as urgent. It starts after the current file.");
-            }
-        }
-        catch (IllegalArgumentException e)
-        {
-            view.showMessage("Error: " + e.getMessage());
-        }  
-    }
-
-    private void addFromPrompt(int level, String prompt)
-    {
-        view.showMessage(prompt);
-        String url = view.readLine();
-        if (url == null)
-        {
-            return;
-        }
-        
-        try
-        {
-            DownloadItem item = model.addDownload(level, url);
-            if (level == DownloadManager.URGENT && item != model.getCurrent())
-            {
-                view.showMessage(
-                    "Added " + item.getFileName()
-                    + " as urgent. It starts after the current file.");
-            }
-            else
-            {
-                view.showMessage("Added " + item.getFileName() + " to the queue.");
+                        + " as urgent. It starts after the current file.");
             }
         }
         catch (IllegalArgumentException e)

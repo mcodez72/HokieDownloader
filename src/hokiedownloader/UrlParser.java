@@ -49,8 +49,9 @@ public class UrlParser
             URI uri = new URI(url);
 
             String scheme = uri.getScheme();
-            if (scheme == null || (!scheme.equalsIgnoreCase("http")
-                && !scheme.equalsIgnoreCase("https")))
+            if (scheme == null || uri.getHost() == null
+                || (!scheme.equalsIgnoreCase("http")
+                    && !scheme.equalsIgnoreCase("https")))
             {
                 throw new IllegalArgumentException("Not a valid URL");
             }

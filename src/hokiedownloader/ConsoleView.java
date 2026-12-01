@@ -1,5 +1,6 @@
 package hokiedownloader;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -9,7 +10,7 @@ import java.util.Scanner;
  * VIEW. Handles all console output and raw user input for Hokie Downloader
  * without executing any business logic or modifying model state.
  *
- * @author Mikey
+ * @author Mikey, shafiursarker
  * @version Dec 1, 2026
  */
 public class ConsoleView
@@ -58,6 +59,25 @@ public class ConsoleView
     public void showMessage(String message)
     {
         System.out.println(message);
+    }
+
+
+    /**
+     * Checks if the user pressed Enter without waiting for them, thus the
+     * downloads keep counting down while it checks.
+     *
+     * @return true if the user typed something
+     */
+    public boolean hasInput()
+    {
+        try
+        {
+            return System.in.available() > 0;
+        }
+        catch (IOException e)
+        {
+            return false;
+        }
     }
 
 

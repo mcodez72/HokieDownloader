@@ -14,7 +14,14 @@ import java.util.List;
 public class DownloadManager
 {
 
+    /**
+     * Level for a file that waits in the normal line.
+     */
     public static final int NORMAL = 0;
+
+    /**
+     * Level for a file that waits in the priority line.
+     */
     public static final int URGENT = 1;
 
     private DownloadItem current;
@@ -22,6 +29,10 @@ public class DownloadManager
     private LinkedQueue<DownloadItem> queue;
     private List<DownloadItem> completed;
 
+    /**
+     * Creates a manager with nothing downloading, two empty lines and an empty
+     * completed list.
+     */
     public DownloadManager()
     {
         current = null;
@@ -139,6 +150,11 @@ public class DownloadManager
     }
 
 
+    /**
+     * Gives the file whose timer is counting down right now.
+     *
+     * @return the current file, or null if nothing is downloading
+     */
     public DownloadItem getCurrent()
     {
         return current;
@@ -175,6 +191,11 @@ public class DownloadManager
     }
 
 
+    /**
+     * Checks if nothing is left to download and at least one file finished.
+     *
+     * @return true if all files were downloaded
+     */
     public boolean isAllDone()
     {
         return current == null && !completed.isEmpty();
