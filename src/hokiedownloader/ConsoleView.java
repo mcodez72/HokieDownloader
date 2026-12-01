@@ -27,7 +27,8 @@ public class ConsoleView
         System.out.println("1. Download a file");
         System.out.println("2. Display download queue");
         System.out.println("3. Download a file (URGENT)");
-        System.out.println("4. Exit");
+        System.out.println("4. Start downloads");
+        System.out.println("5. Exit");
         System.out.print("Choice: ");
     }
 

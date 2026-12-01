@@ -63,7 +63,7 @@ public class DownloadController
 
     /**
      * Checks the menu choice and calls the matching handler, thus anything that
-     * is not 1, 2, 3 or 4 just shows an error and the menu again.
+     * is not 1 to 5 just shows an error and the menu again.
      *
      * @param input
      *            what the user typed, or null if the input ended
@@ -93,11 +93,16 @@ public class DownloadController
         }
         else if (input.equals("4"))
         {
+            handleStartDownloads();
+            return true;
+        }
+        else if (input.equals("5"))
+        {
             return false;
         }
         else
         {
-            view.showMessage("Error: Please enter 1, 2, 3, or 4.");
+            view.showMessage("Error: Please enter 1, 2, 3, 4, or 5.");
             return true;
         }
     }
@@ -127,10 +132,32 @@ public class DownloadController
 
 
     /**
+     * Shows the queue one time without starting it, thus no time passes on the
+     * timer.
+     */
+    public void handleShowQueue()
+    {
+        if (model.getCurrent() == null && model.getCompleted().isEmpty())
+        {
+            view.showMessage("Queue is empty.");
+            return;
+        }
+        view.showQueue(
+            model.getCurrent(),
+            model.getQueued(),
+            model.getCompleted());
+        if (model.getCurrent() != null)
+        {
+            view.showMessage("Pick 4 to start the downloads.");
+        }
+    }
+
+
+    /**
      * Moves the model forward 1 second at a time and shows the queue until
      * every file is downloaded, and pressing Enter pauses it.
      */
-    public void handleShowQueue()
+    public void handleStartDownloads()
     {
         if (model.getCurrent() == null)
         {
