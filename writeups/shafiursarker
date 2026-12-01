@@ -1,0 +1,23 @@
+# Shafiur Sarker
+
+**What changed from the spec, and why?**
+We combined small classes, thus `Node` went inside `LinkedQueue`, `Status` went inside `DownloadItem`, and `main` went inside `DownloadController`. 
+We also kept the logic simple, such as `tick()` just taking time off and stopping at zero, and we added a `current` field once we had two lines. 
+Near the end we split showing the queue and starting it into two options, added pause and stop, and only allowed PDF, Word, PNG and TXT links, 
+because testing showed these were needed.
+
+**What does "separation of concerns" mean to you after this project?**
+In Week 10 I thought it just meant different files, but now I think it means every class has one job, thus the model never prints, the view never decides, 
+and the controller connects them.
+
+**Where did keeping the model and view apart pay off?**
+Since the model only has `tick(seconds)`, our 36 tests run without waiting a real minute. Adding display, start and pause only changed the controller and view, 
+and none of the model code changed.
+
+**What did adding your D4 feature reveal about your design?**
+The urgent line was just a second `LinkedQueue`, so our queue did not change at all. However, when `getCompleted()` was removed the whole project stopped compiling, 
+thus if I started over I would write down the exact methods the controller uses.
+
+**Where did MVC feel like overhead, and how did you handle it?**
+For a small menu, wrapping every model call in a try and catch felt like a lot. We handled it by keeping things simple, as such we combined small classes and used 
+plain `if` and `else` for the menu.
