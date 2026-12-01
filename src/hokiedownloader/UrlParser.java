@@ -9,11 +9,18 @@ import java.net.URISyntaxException;
  * prints and only throws an exception with a message for the controller to
  * show.
  *
- * @author Mikey
+ * @author Mikey, shafiursarker
  * @version Dec 1, 2026
  */
 public class UrlParser
 {
+
+    /**
+     * The file types we allow, which are PDF, Word, PNG and text files, thus
+     * any other type is rejected.
+     */
+    private static final String[] FILE_TYPES =
+        { "pdf", "doc", "docx", "png", "txt" };
 
     /**
      * Gets the file name at the end of a URL.
@@ -23,7 +30,8 @@ public class UrlParser
      * @return the file name
      * @throws IllegalArgumentException
      *             if the URL is empty, too long, not http or https, contains
-     *             dangerous path patterns, or has no file name
+     *             dangerous path patterns, has no file name, or is not a
+     *             supported file type
      */
     public static String parseFileName(String url)
     {
@@ -74,11 +82,43 @@ public class UrlParser
                 throw new IllegalArgumentException("No file name found in URL");
             }
 
+            if (!isSupportedType(filename))
+            {
+                throw new IllegalArgumentException("Not a supported file type");
+            }
+
             return filename;
         }
         catch (URISyntaxException e)
         {
             throw new IllegalArgumentException("Not a valid URL");
         }
+    }
+
+
+    /**
+     * Checks if the file name ends in one of our allowed file types, and a file
+     * with no type at all is not allowed.
+     *
+     * @param filename
+     *            the file name from the URL
+     * @return true if the file type is in the list
+     */
+    private static boolean isSupportedType(String filename)
+    {
+        int dot = filename.lastIndexOf(".");
+        if (dot == -1)
+        {
+            return false;
+        }
+        String type = filename.substring(dot + 1).toLowerCase();
+        for (String allowed : FILE_TYPES)
+        {
+            if (type.equals(allowed))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 }

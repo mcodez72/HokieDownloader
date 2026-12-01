@@ -148,4 +148,43 @@ public class UrlParserTest
             }
         }
     }
+
+
+    /**
+     * Tests that PDF, Word, PNG and text files are accepted, and any other type
+     * or a file with no type is rejected.
+     */
+    public void testFileTypes()
+    {
+        assertEquals(
+            "photo.PNG",
+            UrlParser.parseFileName("https://example.com/photo.PNG"));
+        assertEquals(
+            "essay.docx",
+            UrlParser.parseFileName("https://example.com/essay.docx"));
+        assertEquals(
+            "old.doc",
+            UrlParser.parseFileName("https://example.com/old.doc"));
+        assertEquals(
+            "notes.txt",
+            UrlParser.parseFileName("https://example.com/notes.txt"));
+
+        String[] badTypes = { "http://trial.com/trial.pef",
+            "http://trial.com/trial.ppp", "https://example.com/song.mp3",
+            "https://example.com/lab3.zip", "https://example.com/photo.jpg",
+            "https://example.com/README", "https://example.com/file." };
+
+        for (String bad : badTypes)
+        {
+            try
+            {
+                UrlParser.parseFileName(bad);
+                fail("Should have rejected: " + bad);
+            }
+            catch (IllegalArgumentException e)
+            {
+                assertEquals("Not a supported file type", e.getMessage());
+            }
+        }
+    }
 }

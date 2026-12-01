@@ -15,8 +15,8 @@ public class DownloadManagerTest
 {
 
     private static final String URL_A = "https://vt.edu/files/notes.pdf";
-    private static final String URL_B = "https://vt.edu/files/lab3.zip";
-    private static final String URL_C = "https://vt.edu/files/song.mp3";
+    private static final String URL_B = "https://vt.edu/files/lab3.txt";
+    private static final String URL_C = "https://vt.edu/files/photo.png";
     private static final String URL_D = "https://vt.edu/files/essay.docx";
 
     private DownloadManager manager;
