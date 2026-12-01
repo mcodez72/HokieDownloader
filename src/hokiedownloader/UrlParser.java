@@ -10,7 +10,7 @@ import java.net.URISyntaxException;
  * show.
  *
  * @author Mikey
- * @version Nov 9, 2026
+ * @version Dec 1, 2026
  */
 public class UrlParser
 {
@@ -22,12 +22,11 @@ public class UrlParser
      *            the URL the user pasted
      * @return the file name
      * @throws IllegalArgumentException
-     *             if the URL is empty, too long, not http or https, or has no
-     *             file name
+     *             if the URL is empty, too long, not http or https, contains
+     *             dangerous path patterns, or has no file name
      */
     public static String parseFileName(String url)
     {
-
         if (url == null || url.trim().isEmpty())
         {
             throw new IllegalArgumentException("URL cannot be empty");
@@ -38,6 +37,11 @@ public class UrlParser
         if (url.length() > 2048)
         {
             throw new IllegalArgumentException("URL is too long");
+        }
+
+        if (url.contains("\\"))
+        {
+            throw new IllegalArgumentException("Not a valid URL");
         }
 
         try
@@ -58,16 +62,19 @@ public class UrlParser
                 throw new IllegalArgumentException("No file name found in URL");
             }
 
+            if (path.contains(".."))
+            {
+                throw new IllegalArgumentException("Not a valid URL");
+            }
+
             String filename = path.substring(path.lastIndexOf("/") + 1);
-            if (filename.equals(""))
+            if (filename.isEmpty())
             {
                 throw new IllegalArgumentException("No file name found in URL");
             }
 
             return filename;
-
         }
-
         catch (URISyntaxException e)
         {
             throw new IllegalArgumentException("Not a valid URL");

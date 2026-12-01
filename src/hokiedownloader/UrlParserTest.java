@@ -2,17 +2,20 @@ package hokiedownloader;
 
 import student.TestCase;
 
+// -------------------------------------------------------------------------
 /**
- * Test class for UrlParser Covers normal cases, URL cleaning, and all bad-input
- * validation rules.
+ * Test class for UrlParser. Covers normal cases, URL cleaning, and all
+ * bad-input and adversarial validation rules.
+ *
+ * @author Mikey
+ * @version Dec 1, 2026
  */
 public class UrlParserTest
     extends TestCase
 {
 
     /**
-     * Web-CAT often requires 100% coverage, including the default constructor
-     * of classes that only have static methods.
+     * Covers the default constructor for full test coverage.
      */
     public void testInstantiation()
     {
@@ -26,24 +29,20 @@ public class UrlParserTest
      */
     public void testValidUrls()
     {
-        // Normal case
         assertEquals(
             "report.pdf",
             UrlParser.parseFileName("https://example.com/files/report.pdf"));
 
-        // With query and fragment
         assertEquals(
             "report.pdf",
             UrlParser.parseFileName(
                 "https://example.com/files/report.pdf?token=abc#top"));
 
-        // Decodes %20 to spaces
         assertEquals(
             "my report.pdf",
             UrlParser
                 .parseFileName("https://example.com/files/my%20report.pdf"));
 
-        // Trims surrounding spaces
         assertEquals(
             "a.txt",
             UrlParser.parseFileName("  https://example.com/a.txt  "));
@@ -55,7 +54,6 @@ public class UrlParserTest
      */
     public void testEmptyAndNullUrls()
     {
-        // Null URL
         try
         {
             UrlParser.parseFileName(null);
@@ -66,7 +64,6 @@ public class UrlParserTest
             assertEquals("URL cannot be empty", e.getMessage());
         }
 
-        // Empty string
         try
         {
             UrlParser.parseFileName("");
@@ -77,7 +74,6 @@ public class UrlParserTest
             assertEquals("URL cannot be empty", e.getMessage());
         }
 
-        // Blank string (spaces only)
         try
         {
             UrlParser.parseFileName("   ");
@@ -95,7 +91,6 @@ public class UrlParserTest
      */
     public void testUrlTooLong()
     {
-        // Build a string that is over 2048 characters long
         StringBuilder longUrl = new StringBuilder("https://example.com/");
         for (int i = 0; i < 2030; i++)
         {
@@ -119,7 +114,6 @@ public class UrlParserTest
      */
     public void testNoFileName()
     {
-        // URL with no file name at the end (ends in slash)
         try
         {
             UrlParser.parseFileName("https://vt.edu/");
@@ -133,34 +127,29 @@ public class UrlParserTest
 
 
     /**
-     * Tests adversarial inputs and entirely invalid URL syntax.
+     * Tests adversarial inputs and invalid URL syntax.
      */
     public void testInvalidUrlSyntax()
     {
-        // Not a valid URL pattern
-        try
-        {
-            UrlParser.parseFileName("hello");
-            fail("Should have thrown IllegalArgumentException");
-        }
-        catch (IllegalArgumentException e)
-        {
-            assertTrue(
-                e.getMessage().equals("No file name found in URL")
-                    || e.getMessage().equals("Not a valid URL"));
-        }
+        String[] badUrls = {
+            "hello",
+            "javascript:alert(1)",
+            "https://vt.edu/../secret.txt",
+            "https://vt.edu/%2e%2e/secret.txt",
+            "https://vt.edu/files\\report.pdf"
+        };
 
-        // Adversarial input test
-        try
+        for (String bad : badUrls)
         {
-            UrlParser.parseFileName("javascript:alert(1)");
-            fail("Should have thrown IllegalArgumentException");
-        }
-        catch (IllegalArgumentException e)
-        {
-            assertTrue(
-                e.getMessage().equals("No file name found in URL")
-                    || e.getMessage().equals("Not a valid URL"));
+            try
+            {
+                UrlParser.parseFileName(bad);
+                fail("Should have rejected: " + bad);
+            }
+            catch (IllegalArgumentException e)
+            {
+                assertEquals("Not a valid URL", e.getMessage());
+            }
         }
     }
 }
