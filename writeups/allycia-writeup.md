@@ -2,7 +2,7 @@
 
 ## 1. What changed from the spec, and why?
 
-For the most part, our project stayed true to our specs. We changed things whenever a test or a bad input showed a gap. `U``r``l``P``a``r``s``er` now trims spaces and accepts only http and https, because our first version let `hello` and padded URLs through. We simulate the one-minute timer with a manual `tick(int)` so nothing freezes and tests never wait. For priority downloads we built a separate `addPriorityDownload(url)` instead of the planned `addDownload(``i``n``t`` ``l``e``v``e``l`` ,  ``S``t`` ring  ``u``r``l``)`, so the old method and its tests stayed the same, and priority became menu option 4 while Exit stayed 3. Testing also led us to trim stored URLs for the duplicate check and reject negative ticks, and we dropped the GUI and real networking to spend our time on priority ordering.
+For the most part, our project stayed true to our specs. We changed things whenever a test or a bad input showed a gap. `UrlParser` now trims spaces and accepts only http and https, because our first version let `hello` and padded URLs through. We simulate the one-minute timer with a manual `tick(int)` so nothing freezes and tests never wait. For priority downloads we built a separate `addPriorityDownload(url)` instead of the planned `addDownload(int level, String url)`, so the old method and its tests stayed the same, and priority became menu option 4 while Exit stayed 3. Testing also led us to trim stored URLs for the duplicate check and reject negative ticks, and we dropped the GUI and real networking to spend our time on priority ordering.
 
 ## 2. What does “separation of concerns” mean to us after this project?
 
